@@ -1,0 +1,28 @@
+<svg xmlns="http://www.w3.org/2000/svg" width="920" height="540" viewBox="0 0 920 540">
+  <defs>
+    <radialGradient id="wash" cx="49%" cy="49%" r="57%"><stop stop-color="#293b32"/><stop offset="1" stop-color="#171a1d"/></radialGradient>
+    <pattern id="grid" width="34" height="34" patternUnits="userSpaceOnUse"><path d="M34 0H0V34" fill="none" stroke="#779485" stroke-opacity=".23"/></pattern>
+    <g id="server" fill="#222e2b" stroke="currentColor" stroke-width="2">
+      <path d="M-59 -28H59V27H-59Z"/><path d="M-50 -8H50M-50 8H50" stroke-opacity=".42"/>
+      <circle cx="43" cy="-16" r="2" fill="currentColor"/><circle cx="43" cy="0" r="2" fill="currentColor"/><circle cx="43" cy="16" r="2" fill="currentColor"/>
+    </g>
+  </defs>
+  <rect width="920" height="540" fill="url(#wash)"/>
+  <rect x="61" y="46" width="798" height="448" fill="url(#grid)" stroke="#6b8876" stroke-opacity=".5"/>
+  <rect x="90" y="165" width="740" height="166" fill="#24332d" fill-opacity=".72" stroke="#91b299" stroke-dasharray="6 7"/>
+  <g stroke="#bce6c4" stroke-width="3" fill="none">
+    <path d="M460 102V127H180Q166 127 166 144V243M460 127H379Q363 127 363 144V243"/>
+    <path d="M166 243V350Q166 370 186 370H440Q460 370 460 390V431M363 243V350Q363 370 383 370H440"/>
+  </g>
+  <g stroke="#86b695" stroke-width="2" fill="none" stroke-dasharray="5 8">
+    <path d="M460 111H735Q754 111 754 130V342Q754 363 733 363H480Q460 363 460 384V431"/>
+    <path d="M166 243V276Q166 293 183 293H737Q754 293 754 276V243M363 243V293M559 243V293"/>
+  </g>
+  <use href="#server" x="166" y="243" color="#caf0d1"/><use href="#server" x="363" y="243" color="#caf0d1"/>
+  <use href="#server" x="559" y="243" color="#83ad9d"/><use href="#server" x="754" y="243" color="#79998b"/>
+  <g fill="#e6f4d7"><rect x="450" y="89" width="20" height="20" transform="rotate(45 460 99)"/><circle cx="460" cy="370" r="5"/></g>
+  <g fill="#263832" stroke="#bce6c4" stroke-width="2">
+    <path d="M368 438L460 399L552 438L460 478Z"/><path d="M368 438V453L460 491L552 453V438M460 478V491"/>
+    <path d="M414 438L460 418L506 438L460 458Z"/>
+  </g>
+</svg>

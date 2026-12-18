@@ -1,0 +1,422 @@
+<!doctype html>
+<html lang="fr">
+<head>
+  <meta charset="utf-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="theme-color" content="#131317">
+  <meta name="description" content="Portfolio de Soulaym A, étudiant en Réseaux et Télécoms à l’université Marie et Louis Pasteur. Découvrez mes projets d’infrastructure et d’ingénierie système.">
+  <title>Soulaym A — L’envers du réseau</title>
+  <link rel="icon" href="icon.png" type="image/png">
+  <link rel="preload" href="display.woff" as="font" type="font/woff" crossorigin>
+  <link rel="stylesheet" href="style.css">
+  <link rel="stylesheet" href="topology.css">
+  <link rel="stylesheet" href="comparison.css">
+  <link rel="stylesheet" href="infrastructure.css">
+  <link rel="stylesheet" href="cursor.css">
+  <link rel="stylesheet" href="boot.css">
+  <script>
+    try {
+      const url = new URL(location.href);
+      if ((url.searchParams.get("intro") === "1" || !localStorage.getItem("portfolio-backbone-seen")) &&
+          !matchMedia("(prefers-reduced-motion: reduce)").matches) {
+        document.documentElement.classList.add("setup-pending");
+        setTimeout(() => {
+          if (!document.documentElement.classList.contains("setup-pending")) return;
+          document.documentElement.classList.remove("setup-pending", "setup-reveal");
+          const setup = document.querySelector("#site-setup");
+          if (setup?.open) setup.close();
+        }, 12000);
+      }
+    } catch { /* The portfolio loads normally when browser storage is unavailable. */ }
+  </script>
+  <script type="module" src="main.js"></script>
+</head>
+<body>
+  <dialog class="site-setup" id="site-setup" aria-labelledby="setup-title">
+    <div class="setup-terminal">
+      <h2 class="sr-only" id="setup-title">Démarrage du portfolio</h2>
+      <div class="setup-session" aria-hidden="true"><span>SOULAYM A</span><span>INITIALISATION</span></div>
+      <p class="setup-prompt" aria-hidden="true"><span>$</span> <code></code><i></i></p>
+      <ul class="setup-log" aria-hidden="true"></ul>
+    </div>
+    <div class="setup-telemetry" aria-hidden="true"><span></span><strong></strong></div>
+    <button type="button" class="setup-skip" autofocus>Passer l’intro <kbd>Échap</kbd></button>
+  </dialog>
+  <a class="skip" href="#contenu">Aller au contenu</a>
+  <div class="shell">
+    <div class="ambient" aria-hidden="true"></div>
+    <canvas class="setup-backbone" aria-hidden="true"></canvas>
+    <header class="site-header frame">
+      <a class="wordmark" href="#haut" aria-label="Soulaym A, accueil"><span class="mark" aria-hidden="true"></span>SOULAYM A</a>
+      <nav class="tabs" aria-label="Navigation principale">
+        <a href="#haut" data-nav="haut" aria-current="page">Accueil</a>
+        <a href="#projets" data-nav="projets">Projets</a>
+        <a href="#profil" data-nav="profil">Profil</a>
+      </nav>
+      <button type="button" class="motion" id="motion" aria-pressed="false" aria-label="Mettre les animations en pause" title="Mettre les animations en pause" hidden><span aria-hidden="true"></span></button>
+    </header>
+
+    <main id="contenu" class="stage frame" tabindex="-1">
+      <div class="stage-surface" aria-hidden="true"></div>
+      <a class="case-close" id="close-case" href="#projets" aria-label="Fermer le projet" title="Fermer le projet" hidden><span aria-hidden="true"></span></a>
+
+      <section id="haut" class="screen home" aria-labelledby="titre">
+        <div class="hero-content">
+          <p class="eyebrow accent hero-label"><span></span>Portfolio / Cybersécurité</p>
+          <h1 id="titre" tabindex="-1">L’ENVERS<br>DU RÉSEAU<span>.</span></h1>
+          <p class="intro">Je construis des infrastructures et des outils pour comprendre, observer et sécuriser les systèmes.</p>
+          <a class="primary" href="#projets">Explorer mes projets</a>
+        </div>
+        <section class="infra-console" id="infra-actuelle" aria-labelledby="titre-infra-actuelle">
+          <div class="infra-console-header">
+            <div class="infra-console-title">
+              <span class="eyebrow connectivity"><i aria-hidden="true"></i> Architecture actuelle</span>
+              <h2 id="titre-infra-actuelle">Mon infrastructure</h2>
+            </div>
+            <a class="secondary infra-upgrade-link" href="#infra-multi-vps">Voir l’upgrade</a>
+          </div>
+          <div class="infra-map" aria-label="Chaîne de publication des services">
+            <svg class="infra-wires" viewBox="0 0 400 240" preserveAspectRatio="none" aria-hidden="true">
+              <path class="infra-track" d="M92 65H292Q300 65 300 73V167Q300 175 292 175H92"/>
+              <path class="infra-flow" pathLength="100" d="M92 65H292Q300 65 300 73V167Q300 175 292 175H92"/>
+              <path class="infra-return" d="M92 175H64Q56 175 56 167V73Q56 65 64 65H92"/>
+            </svg>
+            <button type="button" class="infra-node" data-infra="internet" aria-pressed="false">
+              <span class="infra-glyph glyph-globe" aria-hidden="true"></span>
+              <span><strong>Internet</strong><small>Accès distant</small></span>
+            </button>
+            <button type="button" class="infra-node" data-infra="vps" aria-pressed="false">
+              <span class="infra-glyph glyph-rack" aria-hidden="true"></span>
+              <span><strong>VPS</strong><small>IP publique · proxy</small></span>
+            </button>
+            <span class="map-link-tag eyebrow">WireGuard</span>
+            <button type="button" class="infra-node" data-infra="home" data-cloud-dock aria-pressed="true" aria-expanded="false" aria-controls="cloud-current">
+              <span class="infra-glyph glyph-host" aria-hidden="true"></span>
+              <span><strong>Homelab</strong><small>Pare-feu · Proxmox</small></span>
+            </button>
+            <button type="button" class="infra-node" data-infra="clients" aria-pressed="false">
+              <span class="infra-glyph glyph-client" aria-hidden="true"></span>
+              <span><strong>Clients</strong><small>PC · mobile · tablette</small></span>
+            </button>
+            <ul class="cloud-orbit" id="cloud-current" aria-label="Services du homelab" aria-hidden="true"></ul>
+          </div>
+          <div class="infra-console-footer">
+            <p class="infra-readout" aria-live="polite">Proxmox héberge les VM, les conteneurs LXC et les services. Le stockage et les sauvegardes sont locaux.</p>
+          </div>
+        </section>
+      </section>
+
+      <section id="projets" class="screen projects" aria-labelledby="titre-projets">
+        <div class="module-heading">
+          <h1 id="titre-projets" tabindex="-1">PROJETS<span>.</span></h1>
+          <p>Trois études de cas, du réseau à l’ingénierie système.</p>
+        </div>
+        <div class="project-grid">
+          <a class="project-card theme-sae" href="#sae-501">
+            <div class="project-visual"><img src="network.webp" width="920" height="540" loading="lazy" decoding="async" alt=""></div>
+            <div class="card-text"><span class="eyebrow">Infrastructure réseau</span><h2>SAÉ 501</h2></div>
+          </a>
+          <a class="project-card theme-axiom" href="#axiom">
+            <div class="project-visual"><img src="axiom.webp" width="920" height="540" loading="lazy" decoding="async" alt=""></div>
+            <div class="card-text"><span class="eyebrow">Orchestration / Rust</span><h2>AXIOM</h2></div>
+          </a>
+          <a class="project-card theme-infra" href="#infra-multi-vps">
+            <div class="project-visual"><img src="multi-vps.svg" width="920" height="540" loading="lazy" decoding="async" alt=""></div>
+            <div class="card-text"><span class="eyebrow">Infrastructure personnelle</span><h2>INFRA MULTI-VPS</h2></div>
+          </a>
+        </div>
+      </section>
+
+      <section class="screen case-screen theme-sae" id="sae-501" aria-labelledby="titre-sae">
+        <div class="case-copy">
+          <p class="eyebrow accent">Infrastructure réseau</p>
+          <h1 id="titre-sae" tabindex="-1">SAÉ 501<span>.</span></h1>
+          <div class="case-tabs" role="tablist" aria-label="Étude de cas SAÉ 501" hidden>
+            <button type="button" role="tab" id="map-sae" aria-controls="panneau-topologie-sae" data-route="topologie-sae" aria-selected="true">Topologie</button>
+            <button type="button" role="tab" id="tab-sae" aria-controls="apercu-sae" aria-selected="false" tabindex="-1">Contexte</button>
+            <button type="button" role="tab" id="steps-sae" aria-controls="detail-sae" aria-selected="false" tabindex="-1">Démarche</button>
+            <button type="button" role="tab" id="skills-sae" aria-controls="competences-sae" aria-selected="false" tabindex="-1">Compétences</button>
+          </div>
+          <div class="tab-panels">
+            <div class="case-view" id="apercu-sae" role="tabpanel" aria-labelledby="tab-sae" tabindex="0" hidden>
+              <h2>Relier le siège, un site distant et Internet</h2>
+              <p>Dans un scénario inspiré de WorldSkills, l’équipe reconstitue le réseau d’une organisation qui doit partager ses services avec un site distant et donner un accès aux utilisateurs nomades. Le lab combine des équipements Cisco physiques et des machines Linux et Windows virtualisées sur ESXi et Proxmox VE.</p>
+              <h2>Ma contribution côté Linux</h2>
+              <p>J’ai travaillé sur la résolution DNS avec BIND9, la chaîne de certificats et l’accès distant avec OpenVPN. La carte présente l’architecture de référence du sujet. Le bouton « Suivre le VPN » illustre le chemin d’un client nomade jusqu’aux services du siège.</p>
+            </div>
+            <div class="case-view" id="detail-sae" role="tabpanel" aria-labelledby="steps-sae" tabindex="0" hidden>
+              <p><strong>Concevoir.</strong> Séparer les postes, les services, la DMZ et l’administration avec des VLAN. Transporter ces VLAN sur les trunks et agréger les liaisons entre commutateurs avec LACP.</p>
+              <p><strong>Configurer.</strong> Préparer les zones DNS et la chaîne racine/intermédiaire côté Linux, puis intégrer le VPN au plan d’adressage. Active Directory et les services Windows relèvent du travail d’équipe.</p>
+              <p><strong>Vérifier.</strong> Isoler les contrôles de routage, de résolution DNS et de certificats. Le sujet prévoit des preuves par jalon, une démonstration et un retour d’expérience.</p>
+            </div>
+            <div class="skill-panel" id="competences-sae" role="tabpanel" aria-labelledby="skills-sae" tabindex="0" hidden>
+              <div><h2>Compétences techniques</h2><dl>
+                  <div><dt>Réseaux et virtualisation</dt><dd>VLAN 802.1Q, trunks, LACP et raccordement des VM sous ESXi et Proxmox VE.</dd></div>
+                  <div><dt>Services Linux et sécurité</dt><dd>BIND9, administration Debian, PKI/TLS et accès distant avec OpenVPN.</dd></div>
+              </dl></div>
+              <div><h2>Compétences transversales</h2><dl>
+                  <div><dt>Travail en équipe</dt><dd>Répartir l’administration Linux, Windows et réseau et identifier les dépendances entre les lots.</dd></div>
+                  <div><dt>Communication et suivi</dt><dd>Rendre les vérifications compréhensibles avec des jalons, des preuves de test et une démonstration.</dd></div>
+              </dl></div>
+            </div>
+            <div class="topology" id="panneau-topologie-sae" role="tabpanel" aria-labelledby="map-sae">
+              <div class="network-toolbar">
+                <div>
+                  <h2>Carte du réseau</h2>
+                  <p>Architecture de référence</p>
+                </div>
+                <button type="button" class="network-vpn" aria-pressed="false"><span aria-hidden="true"></span>Suivre le VPN</button>
+              </div>
+              <div class="network-layout">
+                <div class="network-diagram">
+                  <div class="network-map" role="group" aria-label="Équipements et réseaux de la SAÉ 501">
+                    <span class="network-zone zone-wan eyebrow">Extérieur et interconnexion</span>
+                    <span class="network-zone zone-hq eyebrow">Siège · HQ</span>
+                    <svg class="network-wires" viewBox="0 0 900 440" preserveAspectRatio="none" aria-hidden="true" focusable="false">
+                      <g class="network-links">
+                        <path data-endpoints="internet transit" d="M 150,106 H 450"/>
+                        <path class="wire-man" data-endpoints="transit remote" d="M 450,106 H 750"/>
+                        <path data-endpoints="transit core" d="M 450,106 V 242"/>
+                        <path data-endpoints="core services" d="M 450,242 V 286 Q 450,307 429,307 H 171 Q 150,307 150,328 V 367"/>
+                        <path data-endpoints="core dmz" d="M 450,242 V 367"/>
+                        <path data-endpoints="core admin" d="M 450,242 V 286 Q 450,307 471,307 H 729 Q 750,307 750,328 V 367"/>
+                      </g>
+                      <g class="network-junctions">
+                        <circle cx="450" cy="307" r="4"/>
+                        <circle cx="300" cy="106" r="3.5"/>
+                        <circle cx="600" cy="106" r="3.5"/>
+                      </g>
+                      <g class="network-vpn-wires">
+                        <path class="vpn-line" d="M 150,106 H 427 Q 450,106 450,129 V 286 Q 450,307 429,307 H 171 Q 150,307 150,328 V 367"/>
+                        <path class="vpn-pulses" pathLength="100" d="M 150,106 H 427 Q 450,106 450,129 V 286 Q 450,307 429,307 H 171 Q 150,307 150,328 V 367"/>
+                      </g>
+                    </svg>
+                    <button class="network-node" data-device="internet" style="--column:1;--y:24.09%" type="button" aria-pressed="false">
+                      <span class="device-icon icon-internet" aria-hidden="true"></span><span class="device-name">Internet simulé</span><span class="device-meta">VPNCLT · DNSSRV</span>
+                    </button>
+                    <button class="network-node" data-device="transit" style="--column:2;--y:24.09%" type="button" aria-pressed="false">
+                      <span class="device-icon icon-transit" aria-hidden="true"></span><span class="device-name">Routeur de transit</span><span class="device-meta">WANRTR · VRF</span>
+                    </button>
+                    <button class="network-node" data-device="remote" style="--column:3;--y:24.09%" type="button" aria-pressed="false">
+                      <span class="device-icon icon-remote" aria-hidden="true"></span><span class="device-name">Site distant</span><span class="device-meta">REMFW · REMDCSRV</span>
+                    </button>
+                    <button class="network-node" data-device="core" style="--column:2;--y:55%" type="button" aria-pressed="true">
+                      <span class="device-icon icon-core" aria-hidden="true"></span><span class="device-name">Cœur du siège</span><span class="device-meta">EDGE · CORESW</span>
+                    </button>
+                    <button class="network-node" data-device="services" style="--column:1;--y:83.41%" type="button" aria-pressed="false">
+                      <span class="device-icon icon-servers" aria-hidden="true"></span><span class="device-name">Serveurs et postes</span><span class="device-meta">VLAN 10 / 20</span>
+                    </button>
+                    <button class="network-node" data-device="dmz" style="--column:2;--y:83.41%" type="button" aria-pressed="false">
+                      <span class="device-icon icon-dmz" aria-hidden="true"></span><span class="device-name">Zone publique</span><span class="device-meta">DMZ · VLAN 30</span>
+                    </button>
+                    <button class="network-node" data-device="admin" style="--column:3;--y:83.41%" type="button" aria-pressed="false">
+                      <span class="device-icon icon-admin" aria-hidden="true"></span><span class="device-name">Administration</span><span class="device-meta">VLAN 99</span>
+                    </button>
+                  </div>
+                  <div class="network-platforms" role="group" aria-label="Filtrer la carte par plateforme">
+                    <button type="button" data-platform="windows" aria-pressed="false"><img src="windows.svg" width="21" height="21" alt=""><span>Windows</span></button>
+                    <button type="button" data-platform="linux" aria-pressed="false"><img src="linux.svg" width="21" height="21" alt=""><span>Linux</span></button>
+                    <button type="button" data-platform="esxi" aria-pressed="false"><img src="esxi.svg" width="21" height="21" alt=""><span>ESXi</span></button>
+                    <button type="button" data-platform="proxmox" aria-pressed="false"><img src="proxmox.svg" width="21" height="21" alt=""><span>Proxmox</span></button>
+                  </div>
+                </div>
+                <aside class="network-info" aria-label="Détails de la sélection">
+                  <div class="network-readout" aria-live="polite" aria-atomic="true">
+                    <p class="network-info-label eyebrow">Commutation et routage</p>
+                    <h3>Cœur du siège</h3>
+                    <p class="network-description">Relie les réseaux du siège au transit et offre deux chemins vers l’extérieur.</p>
+                    <dl class="network-facts">
+                      <div><dt>EDGE1 / EDGE2</dt><dd>Deux routeurs de bordure. Le sujet donne la priorité à EDGE1.</dd></div>
+                      <div><dt>CORESW1 / CORESW2</dt><dd>LACP regroupe les liaisons entre les deux commutateurs. Les trunks transportent plusieurs VLAN vers les commutateurs d’accès.</dd></div>
+                      <div><dt>Virtualisation · ESXi</dt><dd>Des commutateurs virtuels raccordent les machines du siège à leurs VLAN.</dd></div>
+                    </dl>
+                  </div>
+                  <button type="button" class="network-back" aria-label="Revenir aux équipements de la carte">Retour à la carte</button>
+                </aside>
+              </div>
+              <div class="network-foot">
+                <ul class="network-legend" aria-label="Légende">
+                  <li>Liaison logique</li><li class="legend-man">MAN privé</li><li class="legend-vpn" hidden>Trajet VPN</li>
+                </ul>
+                <p>Sujet SAÉ 501, §2–4 · Présentation, diapo 6</p>
+              </div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen case-screen theme-axiom" id="axiom" aria-labelledby="titre-axiom">
+        <div class="case-copy">
+          <p class="eyebrow accent">Orchestration / Rust</p>
+          <h1 id="titre-axiom" tabindex="-1">AXIOM<span>.</span></h1>
+          <p class="axiom-intro">Un orchestrateur en Rust pour transformer une demande sur un dépôt en plan d’exécution vérifiable.</p>
+          <div class="case-tabs" role="tablist" aria-label="Étude de cas AXIOM" hidden>
+            <button type="button" role="tab" id="compare-axiom" aria-controls="panneau-comparaison-axiom" data-route="comparaison-axiom" aria-selected="true">Comparaison</button>
+            <button type="button" role="tab" id="tab-axiom" aria-controls="apercu-axiom" aria-selected="false" tabindex="-1">Contexte</button>
+            <button type="button" role="tab" id="steps-axiom" aria-controls="detail-axiom" aria-selected="false" tabindex="-1">Démarche</button>
+            <button type="button" role="tab" id="skills-axiom" aria-controls="competences-axiom" aria-selected="false" tabindex="-1">Compétences</button>
+          </div>
+          <div class="tab-panels">
+            <div class="axiom-demo" id="panneau-comparaison-axiom" role="tabpanel" aria-labelledby="compare-axiom">
+              <div class="demo-toolbar">
+                <div>
+                  <h2>Un contrôle Rust échoue</h2>
+                  <p>Scénario illustratif · Vérifier, corriger, revérifier</p>
+                </div>
+                <div class="demo-controls">
+                  <button type="button" class="demo-play">Lancer</button>
+                  <button type="button" class="demo-next">Étape suivante</button>
+                </div>
+              </div>
+              <ol class="demo-pipeline" aria-label="Étapes du scénario">
+                <li><button type="button" data-demo-step="0"><span class="pipeline-node" aria-hidden="true"></span><span>Inspection</span></button></li>
+                <li><button type="button" data-demo-step="1"><span class="pipeline-node" aria-hidden="true"></span><span>Vérification</span></button></li>
+                <li><button type="button" data-demo-step="2"><span class="pipeline-node" aria-hidden="true"></span><span>Diagnostic</span></button></li>
+                <li><button type="button" data-demo-step="3"><span class="pipeline-node" aria-hidden="true"></span><span>Validation</span></button></li>
+              </ol>
+              <div class="demo-comparison" aria-label="Comparaison du déroulement">
+                <section class="demo-track demo-manual" aria-labelledby="demo-manuel">
+                  <header><span class="demo-symbol" aria-hidden="true">⌘</span><h3 id="demo-manuel">Sans AXIOM</h3></header>
+                  <ol class="demo-steps">
+                    <li aria-current="step"><span>Choisir les vérifications</span></li>
+                    <li><span>Lancer les commandes</span></li>
+                    <li><span>Lire la sortie</span></li>
+                    <li><span>Relancer après correction</span></li>
+                  </ol>
+                  <p class="demo-readout"><span class="sr-only">Action manuelle</span><span class="demo-message">Tu ouvres le dépôt et décides des contrôles à lancer.</span></p>
+                  <div class="demo-terminal" aria-hidden="true"><code class="demo-command"></code><span class="demo-result"></span></div>
+                </section>
+                <section class="demo-track demo-engine" aria-labelledby="demo-orchestre">
+                  <header><span class="demo-symbol demo-glyph" aria-hidden="true"></span><h3 id="demo-orchestre">Avec AXIOM</h3></header>
+                  <ol class="demo-steps">
+                    <li aria-current="step"><span>Planifier la tâche</span></li>
+                    <li><span>Exécuter le plan</span></li>
+                    <li><span>Restituer le résultat</span></li>
+                    <li><span>Rejouer les contrôles</span></li>
+                  </ol>
+                  <p class="demo-readout"><span class="sr-only">Action avec AXIOM</span><span class="demo-message">AXIOM inspecte le dépôt et planifie les contrôles selon le profil choisi.</span></p>
+                  <div class="demo-terminal" aria-hidden="true"><code class="demo-command"></code><span class="demo-result"></span></div>
+                </section>
+              </div>
+              <div class="demo-footer">
+                <p>La décision et la correction restent humaines dans les deux parcours.</p>
+                <output class="demo-position" aria-live="polite" aria-label="Étape du scénario">1 / 4</output>
+              </div>
+            </div>
+            <div class="case-view axiom-context" id="apercu-axiom" role="tabpanel" aria-labelledby="tab-axiom" tabindex="0" hidden>
+              <div><h2>Pourquoi AXIOM ?</h2><p>Après un changement dans un dépôt, il faut retrouver les commandes lancées, leur ordre et leurs résultats. AXIOM rassemble ces informations autour d’une tâche pour pouvoir refaire les mêmes contrôles et expliquer une décision.</p></div>
+              <div><h2>Du dépôt au résultat</h2><p>Le moteur Rust inspecte le dépôt, planifie les tâches selon leurs dépendances et lance les contrôles dans un budget défini. Il conserve les diagnostics et les résultats pour permettre une reprise ou une revue.</p></div>
+              <div><h2>Des profils d’exécution</h2><p>FREE et PREMIUM séparent les usages selon les ressources prévues. OFFLINE vise un fonctionnement local. ZERO_AI permet de privilégier les contrôles déterministes comme le formatage et les tests Rust.</p></div>
+              <div><h2>Ce qui tourne aujourd’hui</h2><p>Le prototype couvre la planification, l’inspection du dépôt, le diagnostic et la vérification Rust. L’intégration d’un fournisseur distant et la validation de son transport restent des étapes à venir.</p></div>
+            </div>
+            <div class="case-view" id="detail-axiom" role="tabpanel" aria-labelledby="steps-axiom" tabindex="0" hidden>
+              <p><strong>Inspecter et planifier.</strong> Identifier les contrôles utiles au dépôt et ordonner ce qui dépend d’une étape précédente.</p>
+              <p><strong>Exécuter avec des limites.</strong> Le profil fixe les opérations disponibles. Le contrôle des ressources applique un budget à l’exécution.</p>
+              <p><strong>Garder une preuve.</strong> Si un test passe déjà sur la version de référence, il faut d’abord reproduire le défaut. Une fois la correction revue, on rejoue les contrôles pour comparer leurs résultats.</p>
+            </div>
+            <div class="skill-panel" id="competences-axiom" role="tabpanel" aria-labelledby="skills-axiom" tabindex="0" hidden>
+              <div><h2>Compétences techniques</h2><dl>
+                  <div><dt>Rust et automatisation</dt><dd>Structurer l’orchestration en étapes distinctes et interpréter les sorties des contrôles Rust.</dd></div>
+                  <div><dt>Git et diagnostic</dt><dd>Inspecter un dépôt, comparer avec une version de référence et garder les résultats des vérifications.</dd></div>
+              </dl></div>
+              <div><h2>Compétences transversales</h2><dl>
+                  <div><dt>Rigueur expérimentale</dt><dd>Définir un scénario reproductible avant de conclure qu’une correction règle le problème.</dd></div>
+                  <div><dt>Priorisation et documentation</dt><dd>Faire évoluer le moteur par étapes et documenter les limites des profils d’exécution.</dd></div>
+              </dl></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen case-screen theme-infra" id="infra-multi-vps" aria-labelledby="titre-infra-projet">
+        <div class="case-copy">
+          <p class="eyebrow accent">Infrastructure personnelle · Architecture cible</p>
+          <h1 id="titre-infra-projet" tabindex="-1">INFRA MULTI-VPS<span>.</span></h1>
+          <p class="upgrade-intro">Deux VPS build de 6 Go de RAM, un watcher et un VPS de secours autour du homelab.</p>
+          <div class="case-tabs" role="tablist" aria-label="Étude de cas Infra multi-VPS" hidden>
+            <button type="button" role="tab" id="map-infra" aria-controls="panneau-infra" aria-selected="true">Architecture</button>
+            <button type="button" role="tab" id="skills-infra" aria-controls="competences-infra" aria-selected="false" tabindex="-1">Compétences</button>
+          </div>
+          <div class="tab-panels">
+            <div id="panneau-infra" role="tabpanel" aria-labelledby="map-infra" class="upgrade-layout">
+              <div class="upgrade-board" id="upgrade-demo">
+                <div class="upgrade-map" aria-label="Simulation de la topologie multi-VPS">
+                  <svg class="upgrade-wires" viewBox="0 0 600 440" preserveAspectRatio="none" aria-hidden="true">
+                    <g class="wires-wide">
+                      <path class="upgrade-mesh" d="M75 265H525M75 214V249Q75 265 91 265M225 214V265M375 214V265M525 214V249Q525 265 509 265"/>
+                      <path class="upgrade-path route-build" d="M300 51V90Q300 108 282 108H93Q75 108 75 126V304Q75 322 93 322H282Q300 322 300 340V389"/>
+                      <path class="upgrade-path route-build" d="M300 108H243Q225 108 225 126V304Q225 322 243 322H282"/>
+                      <path class="upgrade-path route-backup" d="M300 78Q300 91 316 91H507Q525 91 525 109V322Q525 338 507 338H324Q300 338 300 362V389"/>
+                    </g>
+                    <g class="wires-compact">
+                      <path class="upgrade-mesh" d="M150 154V270M450 154V270M150 270H450M150 227Q150 202 175 202H425Q450 202 450 227"/>
+                      <path class="upgrade-path route-build" d="M300 51V88Q300 106 282 106H168Q150 106 150 124V158Q150 176 132 176H55Q37 176 37 194V331Q37 349 55 349H282Q300 349 300 367V389"/>
+                      <path class="upgrade-path route-build" d="M300 106H432Q450 106 450 124V158Q450 176 468 176H545Q563 176 563 194V331Q563 349 545 349H318Q300 349 300 367V389"/>
+                      <path class="upgrade-path route-backup" d="M300 51V251Q300 270 319 270H450V315Q450 333 432 333H319Q300 333 300 352V389"/>
+                    </g>
+                  </svg>
+                  <span class="upgrade-mesh-zone" aria-hidden="true"></span>
+                  <span class="upgrade-node upgrade-clients"><strong>Clients</strong><small>Via Internet</small></span>
+                  <span class="upgrade-mesh-label eyebrow">Maillage VPN · WireGuard</span>
+                  <span class="upgrade-node upgrade-vps build-one"><strong>Build 1</strong><small>6 Go RAM</small></span>
+                  <span class="upgrade-node upgrade-vps build-two"><strong>Build 2</strong><small>6 Go RAM</small></span>
+                  <span class="upgrade-node upgrade-vps watcher"><strong>Watcher</strong><small>Supervision</small></span>
+                  <span class="upgrade-node upgrade-vps backup"><strong>Secours</strong><small>En attente</small></span>
+                  <button class="upgrade-node upgrade-home" type="button" data-cloud-dock aria-expanded="false" aria-controls="cloud-upgrade"><strong>Homelab</strong><small>Pare-feu · Proxmox · VM/LXC · stockage</small></button>
+                  <ul class="cloud-orbit" id="cloud-upgrade" aria-label="Services du homelab" aria-hidden="true"></ul>
+                </div>
+                <div class="upgrade-controls">
+                  <button type="button" class="secondary upgrade-failure" aria-pressed="false">Tester la bascule</button>
+                  <p class="upgrade-status" role="status">Simulation. Le trafic principal passe par les VPS build.</p>
+                </div>
+              </div>
+              <aside class="upgrade-details" aria-label="Rôles des VPS">
+                <h2>Rôle des VPS</h2>
+                <dl class="upgrade-facts">
+                  <div><dt>Build 1 et Build 2</dt><dd>6 Go de RAM chacun. Ils exécutent les builds, publient les services et relaient le trafic vers le homelab.</dd></div>
+                  <div><dt>Watcher</dt><dd>Il surveille les relais et contrôle leur état. Les clients entrent par les VPS build ou par le secours.</dd></div>
+                  <div><dt>Secours</dt><dd>Il prend le relais quand les entrées principales sont indisponibles. Le homelab reste la dépendance commune.</dd></div>
+                </dl>
+              </aside>
+            </div>
+            <div class="skill-panel" id="competences-infra" role="tabpanel" aria-labelledby="skills-infra" tabindex="0" hidden>
+              <div><h2>Compétences techniques</h2><dl>
+                  <div><dt>Virtualisation et réseau</dt><dd>Proxmox VE, KVM/LXC, segmentation VLAN, tunnels WireGuard et DNS interne.</dd></div>
+                  <div><dt>Publication et exploitation</dt><dd>Reverse proxy Nginx, pare-feu nftables/iptables, supervision et préparation de la bascule.</dd></div>
+              </dl></div>
+              <div><h2>Compétences transversales</h2><dl>
+                  <div><dt>Autonomie</dt><dd>Exploiter le homelab au quotidien et distinguer un incident de publication d’un problème sur un service.</dd></div>
+                  <div><dt>Arbitrage et vision d’ensemble</dt><dd>Séparer les rôles des VPS et expliciter les dépendances de l’architecture cible avant son déploiement.</dd></div>
+              </dl></div>
+            </div>
+          </div>
+        </div>
+      </section>
+
+      <section class="screen profile" id="profil" aria-labelledby="titre-profil">
+        <div class="profile-copy">
+          <p class="eyebrow accent">Profil</p>
+          <h1 id="titre-profil" tabindex="-1">SOULAYM A<span>.</span></h1>
+          <p>En 3e année de BUT Réseaux et Télécommunications, parcours Cybersécurité, à l’université Marie et Louis Pasteur (IUT Nord Franche-Comté).</p>
+          <p>Au FEMTO-ST, j’ai travaillé sur une plateforme Proxmox, le cloisonnement de services Docker et la sécurisation des flux avec Nginx, TLS et un pare-feu. En 2026, mon équipe a remporté le CTF HackSecu’Reims.</p>
+          <p>Je recherche une alternance d’un an en administration systèmes et réseaux ou en cybersécurité.</p>
+          <button type="button" id="copy" class="secondary" hidden>Copier le lien du portfolio</button>
+          <span id="copy-status" class="sr-only" role="status"></span>
+        </div>
+        <div class="profile-art" aria-hidden="true">
+          <div class="profile-orbit"></div><div class="profile-orbit"></div>
+          <span>SA</span>
+        </div>
+      </section>
+    </main>
+    <footer class="site-footer frame">
+      <span class="eyebrow location">France</span>
+      <p class="keyboard-hint" hidden><kbd>←</kbd><kbd>→</kbd><span>Changer de module</span></p>
+      <nav class="case-nav" aria-label="Naviguer entre les projets" hidden>
+        <a href="#projets" id="previous-case">Projets</a>
+        <a href="#projets" id="next-case">Projets</a>
+      </nav>
+    </footer>
+  </div>
+</body>
+</html>

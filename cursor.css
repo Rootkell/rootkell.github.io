@@ -1,0 +1,49 @@
+.portfolio-cursor { display: none; }
+@media (any-pointer: fine) and (forced-colors: none) {
+  .cursor-3d-active, .cursor-3d-active * { cursor: none !important; }
+  .cursor-3d-active .portfolio-cursor {
+    display: block; position: fixed; inset: 0; z-index: 10000; overflow: clip; pointer-events: none;
+  }
+}
+.portfolio-cursor canvas { position: absolute; inset: 0; width: 100%; height: 100%; }
+.cursor-marker {
+  --bright: #fae7cd;
+  --face: #a38b79;
+  --middle: #5d4b44;
+  --dark: #292023;
+  --rim: #d3b39e;
+  --light: #fff3dc;
+  --cast: #120d0b;
+  position: absolute; left: 0; top: 0; width: 36px; height: 36px;
+  will-change: transform;
+}
+.cursor-marker:is([data-kind="hover"], [data-kind="link"], [data-kind="crosshair"], [data-kind="text"], [data-kind="grabbing"]) {
+  --bright: #ffe4bf;
+  --face: #d28a5c;
+  --middle: #75412e;
+  --dark: #38201d;
+  --rim: #ff9a65;
+  --light: #fff0d3;
+}
+.cursor-marker[data-kind="disabled"] { opacity: .8; }
+.cursor-marker svg { display: block; overflow: visible; width: 36px; height: 36px; }
+.cursor-halo {
+  position: absolute; inset: -10px; opacity: 0;
+  background: radial-gradient(ellipse at 42% 42%, #ffad7294, #ff82482e 35%, transparent 68%);
+  transition: opacity .16s ease;
+}
+.cursor-marker:is([data-kind="hover"], [data-kind="link"]) .cursor-halo { opacity: .72; }
+.cursor-marker[data-pressed] .cursor-halo { opacity: .95; }
+.cursor-solid {
+  transform: perspective(100px) rotateX(var(--tilt-x, 0deg)) rotateY(var(--tilt-y, 0deg)) scale(var(--press, 1));
+  transform-origin: var(--hot-x) var(--hot-y);
+  transition: transform .12s cubic-bezier(.17,.72,.26,1);
+}
+.cursor-marker[data-pressed] { --press: .9; }
+.cursor-marker[data-kind="hover"] .cursor-solid { filter: drop-shadow(0 0 3px #ff9a6588); }
+.cursor-marker[data-kind="wait"] .cursor-solid { animation: cursor-spin 1.05s linear infinite; }
+@keyframes cursor-spin { to { transform: rotate(360deg); } }
+.motion-off .cursor-halo { display: none; }
+.motion-off .cursor-marker { --press: 1; }
+.cursor-metal-line { fill: none; stroke: url(#pointer-edge); stroke-width: 2.9; stroke-linecap: round; stroke-linejoin: round; }
+.cursor-metal-shine { stroke: var(--light); stroke-width: .8; opacity: .68; transform: translate(-.24px,-.32px); }
