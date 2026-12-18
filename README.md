@@ -13,3 +13,5 @@
 Le site propose des schémas interactifs et une navigation par modules. À la première visite, une séquence de démarrage assemble l’interface en 3D. Le portfolio est réalisé en HTML, CSS et JavaScript.
 
 [Voir le portfolio](https://rootkell.github.io/)
+
+GitHub Pages déploie directement les fichiers statiques de la racine du dépôt, sans étape de compilation.
